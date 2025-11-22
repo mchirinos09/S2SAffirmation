@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Affirmations</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 50%, #e3f2fd 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 700px;
+            width: 100%;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(to right, #ec407a, #ab47bc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #8e24aa;
+            font-size: 0.9rem;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 30px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            border: 4px solid #f8bbd0;
+        }
+        
+        .affirmation-text {
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #424242;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        
+        .affirmation-text.fade {
+            opacity: 0;
+            transform: scale(0.95);
+        }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .divider-line {
+            height: 2px;
+            width: 60px;
+            background: linear-gradient(to right, transparent, #f8bbd0);
+        }
+        
+        .divider-line.right {
+            background: linear-gradient(to left, transparent, #f8bbd0);
+        }
+        
+        .heart {
+            color: #f48fb1;
+            font-size: 1.5rem;
+        }
+        
+        .button {
+            width: 100%;
+            background: linear-gradient(to right, #f48fb1, #ce93d8);
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 18px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(244, 143, 177, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .button:hover {
+            background: linear-gradient(to right, #f06292, #ba68c8);
+            transform: scale(1.05);
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #8e24aa;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="title">✨ Daily Affirmations ✨</div>
+            <div class="subtitle">You are becoming the best version of yourself ✨</div>
+        </div>
+        
+        <div class="card">
+            <div class="affirmation-text" id="affirmation"></div>
+            
+            <div class="divider">
+                <div class="divider-line"></div>
+                <div class="heart">💕</div>
+                <div class="divider-line right"></div>
+            </div>
+            
+            <button class="button" id="newBtn">🔄 New Affirmation</button>
+        </div>
+        
+        <div class="footer">💕 Speak these words with love and intention 💕</div>
+    </div>
+    
+    <script>
+        var affirmations = ["I am strong", "I am healthy", "I am proud of myself", "I am proud of my body", "I love my body", "I eat healthy", "I love daily movement and how it makes me feel mentally and physically", "I am going from sad to savage", "I show up for myself every day, even when it's hard", "I am becoming the best version of myself", "I am building habits that support my dream life", "I am consistent", "I trust the process and celebrate small wins", "I am disciplined, focused, and resilient", "I nourish my body with food that supports my goals", "I speak to myself with kindness and compassion", "I release old habits and create space for growth", "I am proud of the changes I'm making", "I deserve to feel confident, capable, and in control", "I believe in who I'm becoming", "I am committed to my growth", "I choose progress over perfection", "My body is capable of amazing things", "I honor my commitments to myself", "Every day I get stronger mentally and physically", "I am worthy of the effort I put into myself", "I make choices that my future self will thank me for", "I am patient with myself as I build new patterns", "My consistency compounds into lasting change", "I fuel my body with intention and gratitude", "I am resilient and bounce back from setbacks", "I choose movement as an act of self-love", "I am creating momentum with each small action", "My habits reflect the person I'm becoming", "I trust my ability to follow through", "I am transforming from the inside out", "I celebrate my body for what it can do, not just how it looks", "I am dedicated to showing up, no matter what", "My discipline today creates my freedom tomorrow", "I am building unshakeable self-trust"];
+        
+        function getRandom() {
+            return affirmations[Math.floor(Math.random() * affirmations.length)];
+        }
+        
+        function updateText() {
+            var elem = document.getElementById("affirmation");
+            elem.classList.add("fade");
+            setTimeout(function() {
+                elem.textContent = '"' + getRandom() + '"';
+                elem.classList.remove("fade");
+            }, 300);
+        }
+        
+        document.getElementById("newBtn").addEventListener("click", updateText);
+        document.getElementById("affirmation").textContent = '"' + getRandom() + '"';
+    </script>
+</body>
+</html>
